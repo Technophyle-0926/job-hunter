@@ -3,6 +3,7 @@
 # Install or update Job Hunter on Windows (invited users only). In PowerShell:
 #   gh auth login      (once: sign in to GitHub with the account that was invited)
 #   gh api repos/meet-vishavadia/job-hunter/contents/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
+# Without the GitHub CLI it falls back to plain git (Git for Windows opens a browser sign-in).
 # Installs into %USERPROFILE%\JobHunter (set $env:JH_DIR to choose another folder). Your profiles are never touched.
 function Install-JobHunter {
   $ErrorActionPreference = "Stop"
@@ -38,8 +39,11 @@ function Install-JobHunter {
   if (-not (HasPython)) {
     if (-not (Offer "Python 3.12" "Python.Python.3.12" "https://www.python.org/downloads/ (tick 'Add python.exe to PATH').")) { return }
   }
-  if (-not $env:JH_REPO) {   # the private repo needs a GitHub login (JH_REPO is for local testing)
-    if (-not (Have "gh")) { if (-not (Offer "GitHub CLI" "GitHub.cli" "https://cli.github.com")) { return } }
+  # The repo is private: downloading needs your GitHub login. JH_REPO skips this (local testing).
+  if (-not $env:JH_REPO -and -not (Have "gh")) {
+    Write-Host "The GitHub CLI isn't installed, so git will download Job Hunter. A browser window may ask you to sign in."
+  }
+  if (-not $env:JH_REPO -and (Have "gh")) {
     gh auth status 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) { gh auth login --hostname github.com --git-protocol https --web }
     gh auth setup-git --hostname github.com
@@ -52,12 +56,14 @@ function Install-JobHunter {
   if (Test-Path (Join-Path $Dir ".git")) {
     Write-Host "Updating $Dir"
     git -C $Dir pull --ff-only --quiet
+    if ($LASTEXITCODE -ne 0) { Write-Host "Couldn't update. Check that you accepted the invitation and signed in."; return }
   } elseif (Test-Path $Dir) {
     Write-Host "$Dir already exists and isn't a Job Hunter install. Choose another folder: `$env:JH_DIR = 'C:\path'"
     return
   } else {
     Write-Host "Downloading into $Dir"
     git clone --quiet $Repo $Dir
+    if ($LASTEXITCODE -ne 0) { Write-Host "Couldn't download. Check that you accepted the invitation and signed in to the invited account."; return }
   }
   & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Dir "setup.ps1")
 }

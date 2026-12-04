@@ -86,3 +86,16 @@ def test_existing_profile_choices(sam, tmp_path):
     r = transfer.apply(opened, {"sam": transfer.REPLACE}, restore_notes=False, restore_keys=False)
     assert r.backups and "# changed here" not in storage.Profile("sam").settings.read_text()
     opened.close()
+
+
+def test_update_explains_missing_login(monkeypatch):
+    import subprocess
+
+    from jobhunter.services import update
+
+    def fake_run(cmd, **kw):
+        assert kw["env"]["GIT_TERMINAL_PROMPT"] == "0"
+        return subprocess.CompletedProcess(cmd, 128, "", "fatal: could not read Username for 'https://github.com'")
+    monkeypatch.setattr(update.subprocess, "run", fake_run)
+    with pytest.raises(update.UpdateError, match="GitHub Desktop"):
+        update._git("fetch")

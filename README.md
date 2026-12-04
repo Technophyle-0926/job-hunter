@@ -16,33 +16,58 @@ yourself.**
 
 ## Install
 
-Job Hunter is **private: invitation only.** You need an invitation from the author (it arrives by email:
-accept it while signed in to GitHub). You also need **Python 3.10 or newer**, **git** and the
-**GitHub CLI** (`gh`); the installer tells you if one is missing.
+Job Hunter is **private: invitation only.** You need:
 
-**1. Sign in to GitHub** with the invited account (once per computer):
+1. A free **GitHub account**, and an **invitation** from the author. It arrives by email: open it while
+   signed in to GitHub and click **Accept**.
+2. **Python 3.10 or newer** and **git**. The setup tells you if one is missing.
+
+Then pick **one** of these three ways. All of them install the same thing.
+
+### A. GitHub CLI (easiest on Mac; updates work automatically)
+
+Install the GitHub CLI (https://cli.github.com, or `brew install gh` on a Mac), then:
 ```bash
 gh auth login
-```
-
-**2. Install.** macOS / Linux, in Terminal:
-```bash
 gh api repos/meet-vishavadia/job-hunter/contents/install.sh -H "Accept: application/vnd.github.raw" | bash
 ```
-
-Windows, in PowerShell:
+Windows (PowerShell):
 ```powershell
+gh auth login
 gh api repos/meet-vishavadia/job-hunter/contents/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
 ```
 
-It installs into `~/JobHunter` (`%USERPROFILE%\JobHunter` on Windows), downloads the browser it uses for PDFs,
-offers to add a `jh` command, and runs a setup check (`jh doctor`). It also lets git use your GitHub login
-(`gh auth setup-git`) so updates work.
+### B. Plain git (easiest on Windows; updates work automatically)
 
-Prefer git? `gh repo clone meet-vishavadia/job-hunter JobHunter`, then run `bash setup.sh` (or `setup.ps1`
-on Windows).
+Windows (PowerShell). The first time, a browser window asks you to sign in to GitHub:
+```powershell
+git clone https://github.com/meet-vishavadia/job-hunter.git $env:USERPROFILE\JobHunter
+powershell -ExecutionPolicy Bypass -File $env:USERPROFILE\JobHunter\setup.ps1
+```
+Mac / Linux:
+```bash
+git clone https://github.com/meet-vishavadia/job-hunter.git ~/JobHunter && bash ~/JobHunter/setup.sh
+```
+On a Mac, git asks for a username and password. The password must be a **GitHub token**, not your GitHub
+password: create one at github.com → Settings → Developer settings → Personal access tokens → Tokens
+(classic) → Generate, and tick **repo**. The Mac keychain remembers it. (Way A or C avoids this.)
 
-**Update:** `jh update` (or run the install command again). **Uninstall:** `jh destroy --everything`.
+### C. GitHub Desktop (no Terminal for the download)
+
+1. Install GitHub Desktop (https://desktop.github.com) and sign in.
+2. **File → Clone repository** → choose `meet-vishavadia/job-hunter` → pick a folder → **Clone**.
+3. In that folder run `bash setup.sh` (Mac, in Terminal) or right-click `setup.ps1` → **Run with PowerShell**
+   (Windows).
+
+To update: in GitHub Desktop click **Fetch origin**, then **Pull**, then run the setup again.
+
+---
+
+The setup creates its own Python environment, downloads the browser it uses for PDFs, offers to add a `jh`
+command, and runs a setup check (`jh doctor`). Ways A and B install into `~/JobHunter`
+(`%USERPROFILE%\JobHunter` on Windows).
+
+**Update:** `jh update` (ways A and B), or Pull in GitHub Desktop (way C). **Uninstall:** `jh destroy --everything`.
 Your profiles are never touched by updates.
 
 ## Quick start

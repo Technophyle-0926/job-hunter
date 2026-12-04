@@ -35,6 +35,10 @@ gh api -X DELETE repos/meet-vishavadia/job-hunter/collaborators/THEIR_GITHUB_NAM
 ```
 
 Or on github.com: the repo → Settings → Collaborators and teams → Add people → role **Read**.
+
+Your friend then: accepts the email invitation (or opens
+`https://github.com/meet-vishavadia/job-hunter/invitations` while signed in; invitations expire after
+7 days), and installs with one of the three ways in the README (GitHub CLI, plain git, or GitHub Desktop).
 Never give anyone Write, Maintain or Admin. Removing someone stops their access and updates; a copy they
 already downloaded keeps working on their computer, but the LICENSE ends their right to use it.
 

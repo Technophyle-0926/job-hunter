@@ -4,6 +4,7 @@
 so it is never touched."""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -25,10 +26,24 @@ class UpdateResult:
     log: list[str]
 
 
+NO_LOGIN = ("Can't reach the private repository: git has no GitHub login here.\n"
+            "• GitHub Desktop install? In Desktop: Fetch origin, then Pull.\n"
+            "  Then run the setup again (setup.sh, or setup.ps1 on Windows).\n"
+            "• Or sign in once: gh auth login, then gh auth setup-git,\n"
+            "  then run jh update again.\n"
+            "• Also check that your invitation was accepted.")
+AUTH_ERRORS = ("authentication failed", "could not read username", "repository not found", "terminal prompts disabled",
+               "permission denied", "403", "invalid username or password")
+
+
 def _git(*args: str, check: bool = True) -> str:
-    r = subprocess.run(["git", *args], cwd=storage.APP, capture_output=True, text=True)
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}   # never hang waiting for a password
+    r = subprocess.run(["git", *args], cwd=storage.APP, capture_output=True, text=True, env=env)
     if check and r.returncode != 0:
-        raise UpdateError((r.stderr or r.stdout).strip() or f"git {' '.join(args)} failed")
+        msg = (r.stderr or r.stdout).strip()
+        if any(x in msg.lower() for x in AUTH_ERRORS):
+            raise UpdateError(NO_LOGIN)
+        raise UpdateError(msg or f"git {' '.join(args)} failed")
     return r.stdout.strip()
 
 
