@@ -1,0 +1,8 @@
+#!/bin/sh
+# Job Hunter · Copyright (c) 2026 Meet Vishavadia. All rights reserved.
+# Source-available for personal use only; see LICENSE. Do not remove this notice.
+# Installed by `python scripts/check.py --install-hook`. Blocks commits containing personal data
+# or source files without the copyright header.
+ROOT="$(git rev-parse --show-toplevel)"
+PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY="$ROOT/.venv/Scripts/python.exe"; [ -x "$PY" ] || PY=python3
+"$PY" "$ROOT/scripts/guard.py" --staged && "$PY" "$ROOT/scripts/headers.py" --staged

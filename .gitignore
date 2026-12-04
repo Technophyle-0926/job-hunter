@@ -1,0 +1,23 @@
+# tooling
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# personal data: never committed (see HANDOFF.md, section 2)
+/profiles/
+/share/
+/backups/
+/logs/
+/.env
+/.jh-state.json
+/.jh-location
+
+# local-only notes for your AI assistant (travel in `jh data export`)
+/HANDOFF.md
+/.private-words
+
+# release builds
+/dist/

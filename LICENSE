@@ -1,0 +1,46 @@
+Job Hunter Source-Available License 1.0
+
+Copyright (c) 2026 Meet Vishavadia. All rights reserved.
+
+This software, including its source code, documentation, templates and other files in this
+repository (the "Software"), is the property of Meet Vishavadia (the "Author"). The Software is
+published so people can read it and run it for themselves. It is NOT open source.
+
+1. WHAT YOU MAY DO
+   You may download, install and run the Software on computers you use, for your own personal,
+   non-commercial job search, or to help a friend or family member with theirs free of charge.
+   You may make changes to your own installed copy for that purpose, without sharing them.
+
+2. WHAT YOU MAY NOT DO without the Author's prior written permission
+   a. Copy, publish, redistribute, mirror, sublicense or share the Software or any part of it,
+      in original or modified form, including by publishing a fork or copy outside GitHub's own
+      fork feature, uploading it elsewhere, or bundling it into another product.
+   b. Sell the Software, offer it as a paid or hosted service, or use it in a business, agency or
+      recruiting service.
+   c. Remove, hide or change the copyright notices, the "Job Hunter © Meet Vishavadia" credit,
+      this license, or the build identifier in the Software.
+   d. Present the Software, or work based on it, as your own.
+   e. Use the Software or any part of it to train, fine-tune or evaluate machine-learning or AI
+      models, or use AI tools to produce copies, translations, rewrites or derivative versions of
+      it for distribution.
+   f. Use the Software in a way that breaks the terms of service of the websites it works with.
+
+3. ATTRIBUTION
+   Any permitted use must keep this license and every copyright notice and credit intact.
+
+4. FORKS ON GITHUB
+   GitHub's terms let users fork public repositories on GitHub. A fork does not give you any rights
+   beyond this license: you may read the code in it, nothing more.
+
+5. ENDING
+   Your rights under this license end automatically if you break any of its terms. The Author may
+   also end them for anyone by notice. When they end, you must stop using and delete the Software.
+
+6. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE SOFTWARE OR ITS USE, INCLUDING ANY JOB APPLICATION, ACCOUNT ACTION BY A THIRD-PARTY
+   WEBSITE, OR LOSS OF DATA.
+
+For permission beyond this license, open an issue in the repository to contact the Author.

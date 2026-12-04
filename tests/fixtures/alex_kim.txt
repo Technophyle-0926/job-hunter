@@ -1,0 +1,24 @@
+Alex Kim
+Data Analyst
+alex.kim@example.com · (415) 555-0134 · San Francisco, USA · alexkim.io
+
+SUMMARY
+Data analyst who turns messy sales data into dashboards that managers actually use. Strong in SQL, Python and Tableau.
+
+EXPERIENCE
+Data Analyst | Brightside Retail Inc | San Francisco | Jan 2022 - Present
+- Built weekly revenue dashboards in Tableau used by 40 store managers
+- Automated a manual Excel report with Python and pandas, saving 6 hours a week
+- Partnered with marketing to measure campaign lift with A/B tests
+
+Business Analyst Intern | Northwind Analytics | Remote | May 2021 - Dec 2021
+- Cleaned and joined CRM exports for churn analysis
+
+EDUCATION
+B.S. Statistics, University of California, Davis, 2021 (GPA 3.6)
+
+SKILLS
+SQL, Python, pandas, Tableau, Excel, A/B testing, Looker
+
+LANGUAGES
+English, Korean

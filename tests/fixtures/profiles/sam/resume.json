@@ -1,0 +1,17 @@
+{
+  "name": "Sam Patel",
+  "title": "Flutter Developer",
+  "contact": {"email": "sam.patel@example.com", "phone": "+91 90000 00000", "location": "Pune, India",
+              "linkedin": "", "github": "github.com/sampatel-example", "portfolio": ""},
+  "summary": "Flutter developer building Android and iOS apps with Firebase and REST APIs.",
+  "experience": [{"company": "Example Apps Pvt Ltd", "role": "Flutter Developer", "location": "Pune",
+                  "start": "Jan 2024", "end": "Present",
+                  "bullets": ["Built a delivery-tracking app in Flutter with Firebase Auth and push notifications.",
+                              "Moved state management to GetX, cutting rebuild bugs reported by QA."],
+                  "projects": []}],
+  "projects": [{"name": "WeatherNow", "link": "github.com/sampatel-example/weathernow", "tags": ["flutter"],
+                "description": "Offline-first weather app with sqflite caching.", "bullets": []}],
+  "skills": [["Languages", "Dart, Kotlin"], ["Flutter", "GetX, Provider, Firebase, REST, sqflite"]],
+  "education": [{"degree": "B.E. Computer Engineering", "school": "Example Institute of Technology", "year": "2023", "note": ""}],
+  "certifications": [], "awards": [], "languages": []
+}

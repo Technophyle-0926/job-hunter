@@ -1,0 +1,31 @@
+# Fake person used by the tests.
+profile:
+  experience_start: "2024-01"
+  current_company: Example Apps Pvt Ltd
+  current_title: Flutter Developer
+  notice_period_days: 30
+  current_ctc_lpa: 4
+  expected_ctc_lpa: 6
+  willing_to_relocate: true
+targets:
+  primary: [flutter]
+  related_titles: [mobile, app developer, android]
+  weak_titles: [ios]
+  avoid_titles: [react native]
+  domain_words: [flutter, android, ios, mobile]
+  alt_title: "Mobile App Developer (Flutter)"
+  home_label: Pune area
+search:
+  queries: [flutter developer]
+  locations: [Pune, India]
+filters:
+  title_must_match_any: [flutter, mobile, android, app developer]
+  max_required_years: 3
+  home_cities: [pune]
+skill_keywords: [flutter, dart, getx, firebase, rest api, sqlite]
+freelance:
+  queries: [flutter]
+  primary: [flutter, dart]
+  secondary: [android, ios]
+  gate_words: [flutter, dart, android, ios, mobile, app]
+  build_nouns: [app]

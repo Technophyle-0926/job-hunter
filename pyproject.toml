@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobhunter"
+dynamic = ["version"]
+authors = [{name = "Meet Vishavadia"}]
+license = "LicenseRef-JobHunter-Source-Available"
+license-files = ["LICENSE", "NOTICE"]
+description = "Find jobs and weekend gigs, convert and tailor resumes, apply semi-automatically."
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.7",
+  "questionary>=2.0",
+  "PyYAML>=6.0",
+  "ruamel.yaml>=0.18",
+  "playwright>=1.45",
+  "pdfplumber>=0.11",
+  "python-docx>=1.1",
+  "phonenumbers>=8.13",
+  "python-jobspy>=1.4.1",
+  "pyzipper>=0.3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+jh = "jobhunter.interface.cli:main"
+jobhunter = "jobhunter.interface.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "jobhunter.__version__"}
+
+[tool.setuptools]
+packages = ["jobhunter", "jobhunter.core", "jobhunter.features", "jobhunter.features.resume", "jobhunter.services", "jobhunter.interface"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: builds PDFs with the browser"]
