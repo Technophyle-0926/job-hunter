@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from jobhunter.core import storage
 
-REPO_URL = "https://github.com/Technophyle-0926/job-hunter"
+REPO_URL = "https://github.com/meet-vishavadia/job-hunter"
 
 
 class UpdateError(Exception):

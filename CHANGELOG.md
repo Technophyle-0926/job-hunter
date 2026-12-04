@@ -2,7 +2,7 @@
 
 ## 2.0.0-beta.1 (2026-12-04)
 
-First public release (beta: Windows is not fully tested yet).
+First release (beta: Windows is not fully tested yet). Private repository, invitation only.
 
 - `jh` command with arrow-key menus on macOS and Windows; every action also a plain command.
 - Resume converter: PDF, DOCX, TXT, MD or JSON to a clean one-page ATS-friendly PDF and HTML, with no AI

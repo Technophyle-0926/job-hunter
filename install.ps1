@@ -1,11 +1,13 @@
 # Job Hunter · Copyright (c) 2026 Meet Vishavadia. All rights reserved.
 # Source-available for personal use only; see LICENSE. Do not remove this notice.
-# Install or update Job Hunter on Windows. In PowerShell:
-#   irm https://raw.githubusercontent.com/Technophyle-0926/job-hunter/main/install.ps1 | iex
+# Install or update Job Hunter on Windows (invited users only). In PowerShell:
+#   gh auth login      (once: sign in to GitHub with the account that was invited)
+#   gh api repos/meet-vishavadia/job-hunter/contents/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
 # Installs into %USERPROFILE%\JobHunter (set $env:JH_DIR to choose another folder). Your profiles are never touched.
 function Install-JobHunter {
   $ErrorActionPreference = "Stop"
-  $Repo = if ($env:JH_REPO) { $env:JH_REPO } else { "https://github.com/Technophyle-0926/job-hunter.git" }
+  $Slug = if ($env:JH_SLUG) { $env:JH_SLUG } else { "meet-vishavadia/job-hunter" }
+  $Repo = if ($env:JH_REPO) { $env:JH_REPO } else { "https://github.com/$Slug.git" }
   $Dir = if ($env:JH_DIR) { $env:JH_DIR } else { Join-Path $env:USERPROFILE "JobHunter" }
   Write-Host "Job Hunter installer - (c) 2026 Meet Vishavadia - personal use only (see LICENSE)"
 
@@ -35,6 +37,17 @@ function Install-JobHunter {
   if (-not (Have "git")) { if (-not (Offer "Git" "Git.Git" "https://git-scm.com/download/win")) { return } }
   if (-not (HasPython)) {
     if (-not (Offer "Python 3.12" "Python.Python.3.12" "https://www.python.org/downloads/ (tick 'Add python.exe to PATH').")) { return }
+  }
+  if (-not $env:JH_REPO) {   # the private repo needs a GitHub login (JH_REPO is for local testing)
+    if (-not (Have "gh")) { if (-not (Offer "GitHub CLI" "GitHub.cli" "https://cli.github.com")) { return } }
+    gh auth status 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) { gh auth login --hostname github.com --git-protocol https --web }
+    gh auth setup-git --hostname github.com
+    gh repo view $Slug 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+      Write-Host "Your GitHub account can't see $Slug. Accept the invitation email first (or ask the author for one)."
+      return
+    }
   }
   if (Test-Path (Join-Path $Dir ".git")) {
     Write-Host "Updating $Dir"

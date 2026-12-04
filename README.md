@@ -9,30 +9,38 @@ yourself.**
 - Works on **macOS and Windows** (Linux too).
 - **India first, works worldwide:** choose your country in Settings (job boards, locations and salary format follow it).
 - **AI is optional.** With no AI installed it still works, using built-in rules.
-- **Private:** everything stays on your computer. No accounts, no tracking.
+- **Private:** everything stays on your computer. No tracking; your data never leaves it.
 
 > Windows support is new in this beta. If something doesn't work, please
 > [open an issue](../../issues/new/choose) with the output of `jh doctor --share`.
 
 ## Install
 
-You need **Python 3.10 or newer** and **git**. The installer tells you if either is missing.
+Job Hunter is **private: invitation only.** You need an invitation from the author (it arrives by email:
+accept it while signed in to GitHub). You also need **Python 3.10 or newer**, **git** and the
+**GitHub CLI** (`gh`); the installer tells you if one is missing.
 
-**macOS / Linux**: in Terminal:
+**1. Sign in to GitHub** with the invited account (once per computer):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Technophyle-0926/job-hunter/main/install.sh | bash
+gh auth login
 ```
 
-**Windows**: in PowerShell:
+**2. Install.** macOS / Linux, in Terminal:
+```bash
+gh api repos/meet-vishavadia/job-hunter/contents/install.sh -H "Accept: application/vnd.github.raw" | bash
+```
+
+Windows, in PowerShell:
 ```powershell
-irm https://raw.githubusercontent.com/Technophyle-0926/job-hunter/main/install.ps1 | iex
+gh api repos/meet-vishavadia/job-hunter/contents/install.ps1 -H "Accept: application/vnd.github.raw" | Out-String | iex
 ```
 
 It installs into `~/JobHunter` (`%USERPROFILE%\JobHunter` on Windows), downloads the browser it uses for PDFs,
-offers to add a `jh` command, and runs a setup check (`jh doctor`).
+offers to add a `jh` command, and runs a setup check (`jh doctor`). It also lets git use your GitHub login
+(`gh auth setup-git`) so updates work.
 
-Prefer git? `git clone https://github.com/Technophyle-0926/job-hunter.git`, then run `bash setup.sh` (or
-`setup.ps1` on Windows).
+Prefer git? `gh repo clone meet-vishavadia/job-hunter JobHunter`, then run `bash setup.sh` (or `setup.ps1`
+on Windows).
 
 **Update:** `jh update` (or run the install command again). **Uninstall:** `jh destroy --everything`.
 Your profiles are never touched by updates.
