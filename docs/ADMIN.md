@@ -4,43 +4,28 @@ Only the owner needs this page.
 
 ## Where it lives
 
-`github.com/meet-vishavadia/job-hunter`: a **private** repository in the free organization
-`meet-vishavadia`, which you own. It was moved there from your personal account on 2026-12-04 (old links
-redirect).
+`github.com/Technophyle-0926/job-hunter`: **public**, on your personal account. (On 2026-12-04 it was
+briefly private in an organization, `meet-vishavadia`, then moved back here and made public; the
+organization was then deleted.)
 
 | Setting | Value |
 |---|---|
-| Visibility | Private: only you and the people you invite can see it |
-| Organization default permission | No permission (members see nothing unless added to the repo) |
-| Forking of private repositories | Off (organization setting) |
-| People | Invited as **outside collaborators** with the **Read** role: clone, pull updates, open issues. They can't push, merge, or change settings. |
+| Visibility | Public, no collaborators (anyone can install it; nobody needs an invitation) |
+| Pull requests | Collaborators only, so nobody else can open one |
 | Issues | On, with the bug and idea forms (blank issues off) |
 | Wiki, Projects, Discussions | Off |
+| Rulesets | `protect-main`: blocks deleting `main`, force pushes, and **any update to `main`** (pushes and merges). `protect-tags`: blocks deleting or moving `v*` tags. Bypass: repository admin (you) only. |
+| Secret scanning + push protection | On |
+| Dependabot alerts | On (no automatic pull requests, no Actions) |
 | GitHub Actions | None on purpose |
-| Dependabot alerts | On |
 
-Rulesets aren't enforced on private repositories on the free plan, and they aren't needed: Read
-collaborators can't push anything, so only you can change `main`.
+Check: `gh api repos/Technophyle-0926/job-hunter/rulesets` and Settings → General on github.com.
+**After moving the repo between accounts, re-check the rulesets' bypass list:** a transfer empties it,
+which would block even you from pushing to `main`.
 
-## Inviting and removing people
-
-```bash
-# invite (they get an email; Read = use only)
-gh api -X PUT repos/meet-vishavadia/job-hunter/collaborators/THEIR_GITHUB_NAME -f permission=pull
-# who has access, and pending invitations
-gh api repos/meet-vishavadia/job-hunter/collaborators --jq '.[] | "\(.login): \(.role_name)"'
-gh api repos/meet-vishavadia/job-hunter/invitations --jq '.[] | "\(.invitee.login) (pending)"'
-# remove someone
-gh api -X DELETE repos/meet-vishavadia/job-hunter/collaborators/THEIR_GITHUB_NAME
-```
-
-Or on github.com: the repo → Settings → Collaborators and teams → Add people → role **Read**.
-
-Your friend then: accepts the email invitation (or opens
-`https://github.com/meet-vishavadia/job-hunter/invitations` while signed in; invitations expire after
-7 days), and installs with one of the three ways in the README (GitHub CLI, plain git, or GitHub Desktop).
-Never give anyone Write, Maintain or Admin. Removing someone stops their access and updates; a copy they
-already downloaded keeps working on their computer, but the LICENSE ends their right to use it.
+Forking can't be switched off for public repositories. A fork gives no rights beyond the LICENSE.
+Don't add collaborators: on a personal account they would get write access (the rules still stop them
+changing `main`, but they could create other branches).
 
 ## Working on it
 
@@ -66,9 +51,10 @@ Users get the new version with `jh update` or by running the installer again.
 
 ## Finding copies of the code
 
-The repository was public for a short time on 2026-12-04. Every copy contains the build mark `BUILD_MARK` from `jobhunter/__init__.py`. Search for it:
+Every copy contains the build mark `BUILD_MARK` from `jobhunter/__init__.py`. Search for it:
 
 - GitHub: `https://github.com/search?q=<BUILD_MARK>&type=code`
+- Forks: `gh api repos/Technophyle-0926/job-hunter/forks --jq '.[].full_name'`
 - Also search the web for "Job Hunter" "Meet Vishavadia".
 
 If someone republishes, sells or rebrands it, report it with GitHub's DMCA form:
@@ -83,5 +69,6 @@ On the old computer: `jh data export` (choose a password). On the new one: insta
 ## Undoing a bad push
 
 Only you can push. If you pushed something by mistake, fix it in a new commit and push again. If it was
-personal data or a key, treat it as seen by everyone you invited: change the key/password at once, then
-remove it from history (ask an AI assistant for `git filter-repo` steps, back up first) and force-push.
+personal data or a key, treat it as public: change the key/password at once, then
+remove it from history (ask an AI assistant for `git filter-repo` steps, back up first) and force-push
+with the ruleset bypass.

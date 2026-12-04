@@ -3,8 +3,8 @@
 Use fake data only (e.g. `tests/fixtures/alex_kim.txt`). Tick each item; note anything odd in an issue.
 
 ## Install
-- [ ] `gh auth login`, then the install command from the README in PowerShell
-- [ ] If Git, Python or the GitHub CLI is missing, the winget offer works (or the manual link is shown)
+- [ ] `irm https://raw.githubusercontent.com/Technophyle-0926/job-hunter/main/install.ps1 | iex` in PowerShell (no sign-in)
+- [ ] If Git or Python is missing, the winget offer works (or the manual link is shown)
 - [ ] The "add `jh` to PATH" question works; a new terminal runs `jh`
 - [ ] `jh doctor` is all OK (Chromium found)
 

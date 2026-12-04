@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from jobhunter.core import storage
 
-REPO_URL = "https://github.com/meet-vishavadia/job-hunter"
+REPO_URL = "https://github.com/Technophyle-0926/job-hunter"
 
 
 class UpdateError(Exception):
@@ -26,12 +26,12 @@ class UpdateResult:
     log: list[str]
 
 
-NO_LOGIN = ("Can't reach the private repository: git has no GitHub login here.\n"
+NO_LOGIN = ("Can't reach the repository (git asked for a GitHub login).\n"
             "• GitHub Desktop install? In Desktop: Fetch origin, then Pull.\n"
             "  Then run the setup again (setup.sh, or setup.ps1 on Windows).\n"
             "• Or sign in once: gh auth login, then gh auth setup-git,\n"
             "  then run jh update again.\n"
-            "• Also check that your invitation was accepted.")
+            "• Also check your internet connection.")
 AUTH_ERRORS = ("authentication failed", "could not read username", "repository not found", "terminal prompts disabled",
                "permission denied", "403", "invalid username or password")
 

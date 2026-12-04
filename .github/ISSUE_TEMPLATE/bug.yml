@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Thanks! Please don't paste resumes, emails, phone numbers or salary details here: other invited users can see this page."
+      value: "Thanks! Please don't paste resumes, emails, phone numbers or salary details here: this page is public."
   - type: textarea
     id: what
     attributes:
