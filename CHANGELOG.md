@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Settings: "Only jobs posted within" and "Only gigs posted within" (24 hours to 30 days, or a custom
+  number of days or hours) so fetches skip older openings.
+
 ## 2.0.0-beta.1 (2026-12-04)
 
 First public release (beta: Windows is not fully tested yet).

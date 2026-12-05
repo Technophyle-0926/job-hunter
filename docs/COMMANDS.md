@@ -15,6 +15,10 @@ Everything in the menu (`jh`) is also a command. Add `--help` to any of them for
 | `jh jobs report` | HTML table of all matches |
 | `jh jobs rescore` | Re-score after changing settings |
 
+How far back a fetch looks is set in **Settings → Only jobs posted within** (and **Only gigs posted within**):
+24 hours, 3 days (default), 7, 14 or 30 days, or Custom (days like `5`, or hours like `12h`, up to 90 days).
+It applies from the next fetch; jobs already in your list stay.
+
 **Weekend gigs**
 
 | Command | What it does |

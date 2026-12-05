@@ -20,9 +20,72 @@ FORM = [  # (path, label, kind)
     ("search.queries", "Job search phrases", list),
     ("search.locations", "Locations", list),
     ("filters.min_score", "Hide jobs scoring below", int),
+    ("search.hours_old", "Only jobs posted within", "age"),
+    ("freelance.hours_old", "Only gigs posted within", "age"),
     ("freelance.hourly_rate_usd", "Freelance rate (USD/hour)", float),
     ("freelance.weekend_hours", "Weekend hours available", int),
 ]
+
+
+# ------------------------------------------------------------------ posting age (hours_old)
+AGE_CHOICES = [("Last 24 hours", 24), ("Last 3 days", 72), ("Last 7 days", 168), ("Last 14 days", 336),
+               ("Last 30 days", 720)]
+AGE_MAX_HOURS = 90 * 24
+AGE_WARN_HOURS = 30 * 24
+AGE_HELP = "Enter a number of days (1–90) or hours (1h–2160h)."
+
+
+def age_label(hours) -> str:
+    """72 -> 'Last 3 days', 12 -> 'Last 12 hours', 0/None -> 'Any time (no limit)'."""
+    try:
+        h = int(hours or 0)
+    except (TypeError, ValueError):
+        return str(hours)
+    if h <= 0:
+        return "Any time (no limit)"
+    preset = dict((hrs, name) for name, hrs in AGE_CHOICES).get(h)
+    if preset:
+        return preset
+    if h % 24 == 0:
+        d = h // 24
+        return f"Last {d} day{'s' if d != 1 else ''}"
+    return f"Last {h} hour{'s' if h != 1 else ''}"
+
+
+def parse_age(text: str | None) -> int | None:
+    """'5' -> 120 (days), '12h' -> 12 (hours). None if empty, invalid or out of range."""
+    t = (text or "").strip().lower().replace(" ", "")
+    hours_unit = t.endswith("h")
+    if hours_unit:
+        t = t[:-1]
+    elif t.endswith("d"):
+        t = t[:-1]
+    if not t.isdigit():
+        return None
+    h = int(t) if hours_unit else int(t) * 24
+    return h if 1 <= h <= AGE_MAX_HOURS else None
+
+
+def choose_age(label: str, current) -> int | None:
+    """The picker: preset windows or Custom…; returns hours, or None if cancelled."""
+    choices = [ui.Choice(f"{name}{'  (current)' if h == current else ''}", h) for name, h in AGE_CHOICES]
+    choices += [ui.Choice("Custom…" + (f"  (current: {age_label(current)})"
+                                       if current not in [h for _, h in AGE_CHOICES] else ""), "custom"),
+                ui.Choice("← Back", ui.BACK)]
+    v = ui.select(label, choices)
+    if v == ui.BACK or v is None:
+        return None
+    while v == "custom":
+        raw = ui.text("Posted within how long? Days (e.g. 5), or hours with h (e.g. 12h)")
+        if raw is None or not raw.strip():
+            return None
+        v = parse_age(raw)
+        if v is None:
+            ui.err(AGE_HELP)
+            v = "custom"
+    if v > AGE_WARN_HOURS:
+        ui.warn("Some job boards only go back about 30 days; older posts may not appear.")
+    return v
 
 
 def _get(cfg, dotted):
@@ -86,6 +149,9 @@ def settings_menu():
             if key.endswith("_ctc_lpa"):
                 label = f"{label} ({reg.salary_unit})"
             v = _get(cfg, key)
+            if kind == "age":
+                choices.append(ui.Choice(f"{label:<28} {age_label(v)}", key))
+                continue
             shown = ", ".join(map(str, v)) if isinstance(v, list) else ("—" if v in (None, "") else str(v))
             choices.append(ui.Choice(f"{label:<28} {db.cut(shown, 60)}", key))
         choices += [ui.Separator(),
@@ -133,6 +199,14 @@ def settings_menu():
         if k.endswith("_ctc_lpa"):
             label = f"{label} in {reg.salary_hint}"
         cur = _get(cfg, k)
+        if kind == "age":
+            v = choose_age(label, cur)
+            if v is None:
+                continue
+            config.save_profile_values(prof, _nest(k, v))
+            ui.ok(f"Saved: {label.lower()} {age_label(v).lower()}. Applies from the next fetch; "
+                  f"{'gigs' if k.startswith('freelance') else 'jobs'} already in your list stay.")
+            continue
         if kind is bool:
             v = ui.confirm(label, bool(cur))
         else:

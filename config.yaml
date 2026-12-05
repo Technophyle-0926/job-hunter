@@ -8,7 +8,7 @@ search:                               # the profile's country (Settings → Coun
   locations: [India]
   remote_locations: [India, Worldwide]
   country_indeed: India
-  hours_old: 72                       # only jobs posted in the last N hours
+  hours_old: 72                       # only jobs posted in the last N hours (Settings → Only jobs posted within)
   results_per_search: 30
   fetch_descriptions: true            # slower but needed for good scoring
   pause_seconds: 3                    # be polite between requests
@@ -108,7 +108,7 @@ freelance:
   search_term: developer              # used in the saved searches opened in your browser
   remotive: true
   remotive_queries: [developer]
-  hours_old: 72
+  hours_old: 72                       # only gigs posted in the last N hours (Settings → Only gigs posted within)
   weekend_hours: 16                   # what you can give per weekend (Sat + Sun)
   hourly_rate_usd: 12
   min_budget_usd: 40                  # drop fixed-price projects paying less than this
