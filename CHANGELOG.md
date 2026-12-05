@@ -1,5 +1,8 @@
 # Changelog
 
+Public releases start at 2.0.0. Version 1 was the author's private tool, never published; version 2
+is the public version rebuilt from it. See "Why it starts at version 2" in the README.
+
 ## 2.0.0 (2026-12-05)
 
 First stable release. Tested on macOS and Windows.

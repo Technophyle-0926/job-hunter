@@ -137,6 +137,13 @@ converted resume is checked against your file.
 - `jh doctor` checks your setup. `jh doctor --share` prints it with names and paths hidden.
 - Bugs and ideas: [open an issue](../../issues/new/choose). Code contributions aren't accepted.
 
+## Why it starts at version 2
+
+Job Hunter began as a private tool (version 1) that the author built for personal use only. It was never
+published. Version 2 is the public version: rebuilt from version 1 with a clean structure, profiles, the
+resume converter, privacy tools and Windows support. That is why the first public release is 2.0.0 and this
+repository's history starts at version 2. Version 1 stays private and isn't supported.
+
 ## License
 
 Copyright (c) 2026 Meet Vishavadia. All rights reserved. You may install and run Job Hunter for your own job

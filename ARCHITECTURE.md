@@ -78,7 +78,7 @@ one, add it there too, and to `privacy.inventory()` so "What's stored" and panic
 
 ## Legacy exceptions
 
-`features/jobs.py`, `features/gigs.py` and `features/ai.py` came from v1 and still print progress
+`features/jobs.py`, `features/gigs.py` and `features/ai.py` came from version 1 (the author's private, unpublished tool) and still print progress
 and ask a few questions through `interface.ui` (for example during `apply`). They are listed in
 `tests/test_architecture.py`. Move their prompts into `interface/menus/` when touching them; don't
 add new exceptions.
