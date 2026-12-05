@@ -12,10 +12,18 @@ function Install-JobHunter {
 
   function Have($cmd) { [bool](Get-Command $cmd -ErrorAction SilentlyContinue) }
   function HasPython {
+    # Errors from py.exe / the Store "python" stub mean "not found", not "stop the installer".
     foreach ($c in @(@("py", "-3"), @("python"))) {
       if (Have $c[0]) {
-        & $c[0] @($c | Select-Object -Skip 1) -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" 2>$null
-        if ($LASTEXITCODE -eq 0) { return $true }
+        $old = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        try {
+          & $c[0] @($c | Select-Object -Skip 1) -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" 2>&1 | Out-Null
+          if ($LASTEXITCODE -eq 0) { return $true }
+        } catch {
+        } finally {
+          $ErrorActionPreference = $old
+        }
       }
     }
     return $false
@@ -53,8 +61,11 @@ function Install-JobHunter {
     # Normally no sign-in is needed. If the repository is private again, sign in with the GitHub CLI.
     if (-not $env:JH_REPO -and (Have "gh")) {
       Write-Host "Signing in to GitHub..."
-      gh auth status 2>$null | Out-Null
-      if ($LASTEXITCODE -ne 0) { gh auth login --hostname github.com --git-protocol https --web }
+      $old = $ErrorActionPreference
+      $ErrorActionPreference = "Continue"
+      try { gh auth status 2>&1 | Out-Null; $signedIn = ($LASTEXITCODE -eq 0) } catch { $signedIn = $false }
+      finally { $ErrorActionPreference = $old }
+      if (-not $signedIn) { gh auth login --hostname github.com --git-protocol https --web }
       gh auth setup-git --hostname github.com
       if (-not (Get-Code)) { Write-Host "Couldn't download $Slug. Check your access and internet connection."; return }
     } else {
