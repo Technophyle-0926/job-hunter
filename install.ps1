@@ -18,7 +18,7 @@ function Install-JobHunter {
         $old = $ErrorActionPreference
         $ErrorActionPreference = "Continue"
         try {
-          & $c[0] @($c | Select-Object -Skip 1) -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" 2>&1 | Out-Null
+          & $c[0] @($c | Select-Object -Skip 1) -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" 2>&1 | Out-Null
           if ($LASTEXITCODE -eq 0) { return $true }
         } catch {
         } finally {
@@ -43,6 +43,7 @@ function Install-JobHunter {
 
   if (-not (Have "git")) { if (-not (Offer "Git" "Git.Git" "https://git-scm.com/download/win")) { return } }
   if (-not (HasPython)) {
+    Write-Host "Python 3.11 or newer wasn't found (an older Python doesn't count)."
     if (-not (Offer "Python 3.12" "Python.Python.3.12" "https://www.python.org/downloads/ (tick 'Add python.exe to PATH').")) { return }
   }
   if ((Test-Path $Dir) -and -not (Test-Path (Join-Path $Dir ".git"))) {

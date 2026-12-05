@@ -5,17 +5,27 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=""
-for c in python3.14 python3.13 python3.12 python3.11 python3.10 python3; do
-  if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'; then PY="$c"; break; fi
+new_enough() { "$1" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1; }
+for c in python3.14 python3.13 python3.12 python3.11 python3; do
+  if command -v "$c" >/dev/null 2>&1 && new_enough "$c"; then PY="$c"; break; fi
 done
 if [ -z "$PY" ]; then
-  echo "Python 3.10 or newer is needed. Install it from https://www.python.org/downloads/ and run this again."; exit 1
+  echo "Python 3.11 or newer is needed (3.12 recommended). Install it from https://www.python.org/downloads/"
+  echo "(Mac with Homebrew: brew install python@3.12) and run this again."; exit 1
 fi
 echo "Using $($PY --version)"
+# A .venv made by an older or missing Python (e.g. an earlier failed setup) is rebuilt.
+if [ -d .venv ] && ! new_enough .venv/bin/python; then
+  echo "Rebuilding the .venv folder (it was made with an older Python)."
+  rm -rf .venv
+fi
 [ -d .venv ] || "$PY" -m venv .venv
+fail() { echo; echo "Setup stopped: $1"; exit 1; }
 .venv/bin/python -m pip install --quiet --upgrade pip
-.venv/bin/python -m pip install --quiet -c constraints.txt -e ".[dev]"
-.venv/bin/python -m playwright install chromium
+.venv/bin/python -m pip install --quiet -c constraints.txt -e ".[dev]" \
+  || fail "installing the Python packages failed (see the messages above). Check your internet connection and run this again."
+.venv/bin/python -m playwright install chromium \
+  || fail "downloading the browser (Chromium) failed. Check your internet connection and run this again."
 mkdir -p profiles logs
 
 BIN="$HOME/.local/bin"

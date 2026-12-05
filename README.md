@@ -16,7 +16,7 @@ yourself.**
 
 ## Install
 
-You need **Python 3.10 or newer** and **git**. The installer tells you if either is missing. No GitHub
+You need **Python 3.11 or newer** (3.12 recommended) and **git**. The installer tells you if either is missing. No GitHub
 account is needed.
 
 **macOS / Linux**: in Terminal:

@@ -48,8 +48,8 @@ def chromium() -> Check:
 def run_checks(include_browser: bool = True) -> list[Check]:
     out: list[Check] = []
     add = lambda *a: out.append(Check(*a))  # noqa: E731
-    add("Python", OK if sys.version_info >= (3, 10) else FIX,
-        platform.python_version() + ("" if sys.version_info >= (3, 10) else " (3.10 or newer needed)"))
+    add("Python", OK if sys.version_info >= (3, 11) else FIX,
+        platform.python_version() + ("" if sys.version_info >= (3, 11) else " (3.11 or newer needed)"))
     missing = []
     for mod, pkg in PACKAGES:
         try:

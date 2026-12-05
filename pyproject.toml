@@ -9,7 +9,7 @@ authors = [{name = "Meet Vishavadia"}]
 license = "LicenseRef-JobHunter-Source-Available"
 license-files = ["LICENSE", "NOTICE"]
 description = "Find jobs and weekend gigs, convert and tailor resumes, apply semi-automatically."
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
   "typer>=0.12",
   "rich>=13.7",
