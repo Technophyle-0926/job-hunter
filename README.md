@@ -11,7 +11,7 @@ yourself.**
 - **AI is optional.** With no AI installed it still works, using built-in rules.
 - **Private:** everything stays on your computer. No tracking; your data never leaves it.
 
-> Windows support is new in this beta. If something doesn't work, please
+> If something doesn't work, please
 > [open an issue](../../issues/new/choose) with the output of `jh doctor --share`.
 
 ## Install

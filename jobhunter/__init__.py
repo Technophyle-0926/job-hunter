@@ -1,7 +1,7 @@
 # Job Hunter · Copyright (c) 2026 Meet Vishavadia. All rights reserved.
 # Source-available for personal use only; see LICENSE. Do not remove this notice.
 """Job Hunter v2: find, rank and semi-automatically apply to jobs and weekend gigs."""
-__version__ = "2.0.0b1"
+__version__ = "2.0.0"
 __author__ = "Meet Vishavadia"
 __copyright__ = "Copyright (c) 2026 Meet Vishavadia. All rights reserved."
 __license__ = "Job Hunter Source-Available License 1.0 (see LICENSE)"

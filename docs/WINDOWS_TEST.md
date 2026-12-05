@@ -1,4 +1,4 @@
-# Windows test checklist (before 2.0.0)
+# Windows test checklist (before each release)
 
 Use fake data only (e.g. `tests/fixtures/alex_kim.txt`). Tick each item; note anything odd in an issue.
 

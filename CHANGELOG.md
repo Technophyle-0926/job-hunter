@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 (2026-12-05)
 
+First stable release. Tested on macOS and Windows.
+
+- Windows: setup finds the right Python (3.11+) even with several installed, rebuilds an old `.venv`,
+  and stops with a clear message if a step fails.
 - Settings: "Only jobs posted within" and "Only gigs posted within" (24 hours to 30 days, or a custom
   number of days or hours) so fetches skip older openings.
 
